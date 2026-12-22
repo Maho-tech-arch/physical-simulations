@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hS7OJGI+bi19DJvFJ712evTh2oVtEwAQF2+w0V4rxJU='; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Alle Atome haben dieselbe Energie. Das Zentrum koppelt gleich stark an jedes Ringatom; die Ringatome koppeln nicht untereinander. Vergleiche Atomring und Zentralbesetzung P₀(t)."><title>Wann addieren sich die Ringamplituden?</title><style>html,:host{--science-navy:#060F1B;--science-ink:#ECF8FF;--science-muted:#A9C5D5;--science-line:#29465C;--science-paper:#0D2131;--science-mist:#060F1B;--science-ice:#C5E7FF;--science-wave:#8CEBD8;--science-focus:#A9EAFF;--science-series-0:#77CBFF;--science-series-1:#8CEBD8;--science-series-2:#D8B6FF;--science-series-3:#FFC888;--science-font:Avenir Next, system-ui, sans-serif;--science-radius:16px}*{box-sizing:border-box}
+:root{color-scheme:dark}
+body{min-height:100vh;margin:0;color:var(--science-ink);background:radial-gradient(ellipse at 47% 4%,#15384e,transparent 58%),var(--science-mist);
+ font:15px/1.45 var(--science-font)}
+main{max-width:1060px;margin:auto;padding:clamp(12px,3vw,34px)}
+h1,h2,p,figure,dl{margin:0}
+header{margin-bottom:13px}
+h1{font:400 clamp(1.42rem,3.8vw,2.52rem)/1.1 var(--science-font);letter-spacing:-.03em}
+h2{font:500 clamp(.89rem,1.9vw,1.08rem)/1.2 var(--science-font)}
+button,select{font:inherit;color:inherit;background:var(--science-paper);border:1px solid var(--science-line);
+ border-radius:100px;min-height:36px;padding:4px 11px}
+button{cursor:pointer}button[aria-pressed=true],button:hover{border-color:var(--science-focus)}
+button[data-primary]{background:var(--science-ice);color:var(--science-navy);border-color:transparent}
+:focus-visible{outline:2px solid var(--science-focus);outline-offset:3px}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));align-items:end;gap:8px 17px;
+ padding:8px 0 12px;border-bottom:1px solid var(--science-line)}
+.controls label{display:grid;gap:4px;min-width:0;color:var(--science-muted);font-size:.87rem}
+.controls select,.controls input{width:100%;min-width:0}
+.controls label span{display:flex;justify-content:space-between;gap:8px}
+input[type=range]{margin:6px 0;accent-color:var(--science-focus)}
+output,.numbers dd{color:var(--science-ink);font-variant-numeric:tabular-nums}
+.actions{display:flex;justify-content:flex-end;align-items:end;gap:6px;flex-wrap:wrap}
+.panels{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:10px;margin:12px 0}
+.panel{position:relative;min-width:0;padding:clamp(9px,1.7vw,17px);border:1px solid var(--science-line);border-radius:16px;
+ background:radial-gradient(ellipse at 50% 68%,#15364c65,transparent 71%),#0917249c}
+.wide{grid-column:1/-1}
+canvas{display:block;width:100%;height:auto}.panel figcaption{color:var(--science-muted);font-size:.83rem}
+.legend,.numbers{display:flex;gap:6px 14px;flex-wrap:wrap;color:var(--science-muted);font-size:.81rem}
+.legend span,.numbers div{display:flex;align-items:center;gap:6px}
+.legend i{width:14px;height:2px;display:inline-block;background:var(--science-series-0)}
+.legend .dashed i{background:repeating-linear-gradient(90deg,var(--science-series-1) 0 5px,transparent 5px 8px)}
+.legend .dots i{background:repeating-linear-gradient(90deg,var(--science-series-2) 0 2px,transparent 2px 5px)}
+.numbers dd,.numbers dt{margin:0}
+.population-curve .numbers{position:absolute;top:clamp(9px,1.7vw,17px);right:clamp(9px,1.7vw,17px)}
+.phasors{text-align:center}
+.phasors canvas{width:min(100%,540px);margin:auto}
+.phasors h2{position:absolute;left:clamp(9px,1.7vw,17px);top:clamp(9px,1.7vw,17px)}
+.observation,.measurements{font-size:.84rem;color:var(--science-muted)}
+.observation summary,.measurements summary{cursor:pointer;padding:5px 0;color:var(--science-ice)}
+.observation p{max-width:68ch;margin:5px 0 0}.math{font-family:Georgia,serif;color:var(--science-ink)}
+@media(max-width:680px){
+  .controls{grid-template-columns:1fr 1fr}.actions{justify-content:flex-start}
+  .panels{grid-template-columns:1fr}
+  .panel{padding:10px}
+  .phasors h2{position:static;text-align:left}
+}
+</style></head><body><main><header><h1>Wann addieren sich die Ringamplituden?</h1></header><div class="controls" id="controls" role="group" aria-label="Bedienelemente"></div><noscript>Für die interaktiven Bedienelemente ist JavaScript erforderlich.</noscript><div class="panels" id="panels"></div><details class="observation"><summary>Zum Modell</summary><p>Alle Atome haben dieselbe Energie. Das Zentrum koppelt gleich stark an jedes Ringatom; die Ringatome koppeln nicht untereinander. Vergleiche Atomring und Zentralbesetzung P₀(t).</p><p id="observation"></p><p class="math">⟨0|Ĥ|B⟩ = ℏω√<span style="text-decoration:overline">N</span></p><p>Nur der gleichphasige Anteil des Rings koppelt an das Zentrum.</p></details></main><script>/* One audited runtime for the public files and MENTOR's isolated preview. */
+(() => {
+"use strict";
+const data = {"lang": "de", "model": "atomring", "presentation": {"focus": "population", "sequence_seconds": 24}, "preset": {"n": 9, "omega": 1}, "prompts": {"bright": "Starte im gleichphasigen Ringmodus. Kann das Zentrum vollst\u00e4ndig besetzt werden? Pr\u00fcfe deine Vorhersage an P\u2080(t).", "center": "Lies an P\u2080(t) den ersten vollst\u00e4ndigen Transfer ab. Vergleiche bei gleichem \u03c9 die Perioden f\u00fcr N=4 und N=9: Passt die Frequenz zu N oder zu \u221aN?", "dark": "Starte im Fourier-Ringmodus k=1. Sage voraus, ob P\u2080(t) jemals von null abweicht, und pr\u00fcfe es im Zeitdiagramm."}};
+const en = data.lang === "en";
+const tr = (de, english) => en ? english : de;
+const by = id => document.getElementById(id);
+const number = (value, places = 2) => value.toLocaleString(data.lang, {maximumFractionDigits:places});
+const color = key => getComputedStyle(document.documentElement).getPropertyValue("--science-" + key).trim();
+const series = [0,1,2,3].map(i => color("series-" + i));
+const ink = color("ink"), grid = color("line"), muted = color("muted"), paper = color("paper");
+const $ = (tag, value) => {
+  const item = document.createElement(tag);
+  if (value !== undefined) item.textContent = value;
+  return item;
+};
+function slider(id, title, min, max, step, initial, cls) {
+  const label = $("label"), line = $("span", title), display = $("output"), input = $("input");
+  if(cls)label.className=cls;
+  Object.assign(input,{id,type:"range",min,max,step,value:initial});
+  display.htmlFor = id;
+  line.append(display);label.append(line,input);by("controls").append(label);
+  return {input,display,value:()=>input.valueAsNumber, show:s=>{display.textContent=s;}};
+}
+function options(id, title, rows) {
+  const label = $("label",title), select = $("select");
+  select.id = id;
+  for (const [key,label] of rows) {
+    const option = $("option",label);option.value = key;select.append(option);
+  }
+  label.append(select);by("controls").append(label);return select;
+}
+function panel(title, width, height, caption, wide = false) {
+  const figure = $("figure"), canvas = $("canvas"), text = $("figcaption",caption);
+  figure.className = wide ? "panel wide" : "panel";
+  Object.assign(canvas,{width:width*2,height:height*2});
+  canvas.setAttribute("role","img");canvas.setAttribute("aria-label",title);
+  const ctx = canvas.getContext("2d");ctx.scale(2,2);
+  figure.append($("h2",title),canvas);
+  if(caption)figure.append(text);
+  by("panels").append(figure);
+  return {ctx,width,height,figure};
+}
+function line(ctx,x1,y1,x2,y2,tint,width=1,dash=[]) {
+  ctx.strokeStyle=tint;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.beginPath();
+  ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([]);
+}
+function circle(ctx,x,y,r,tint,outline) {
+  ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);ctx.fillStyle=tint;ctx.fill();
+  if (outline) {ctx.strokeStyle=outline;ctx.lineWidth=1.1;ctx.stroke();}
+}
+function label(ctx,text,x,y,tint=muted,align="left",size=14) {
+  ctx.font=size+"px system-ui";ctx.fillStyle=tint;ctx.textAlign=align;ctx.fillText(text,x,y);
+}
+function arrow(ctx,x,y,dx,dy,tint) {
+  line(ctx,x,y,x+dx,y+dy,tint,2.5);
+  const len=Math.hypot(dx,dy);
+  if (len===0) return;
+  const u=dx/len,v=dy/len;
+  for (const sign of [-1,1]) {
+    line(ctx,x+dx,y+dy,x+dx-7*u+sign*3*v,y+dy-7*v-sign*3*u,tint,2);
+  }
+}
+function chart(view, bounds, range, values, cursor, xlabel, ylabel) {
+  const {ctx,width:w,height:h}=view, l=49,r=w-18, t=26,b=h-49;
+  ctx.clearRect(0,0,w,h);
+  const X=value=>l+(r-l)*(value-bounds[0])/(bounds[1]-bounds[0]);
+  const Y=value=>b-(b-t)*(value-range[0])/(range[1]-range[0]);
+  for(let i=0;i<=2;i++){
+    const u=i/2,y=b-(b-t)*u,x=l+(r-l)*u;
+    line(ctx,l,y,r,y,grid);line(ctx,x,t,x,b,grid);
+    label(ctx,number(range[0]+(range[1]-range[0])*u),l-8,y+5,muted,"right",12);
+    label(ctx,number(bounds[0]+(bounds[1]-bounds[0])*u),x,b+18,muted,"center",12);
+  }
+  line(ctx,l,t,l,b,muted);line(ctx,l,b,r,b,muted);
+  ctx.save();ctx.beginPath();ctx.rect(l-1,t-1,r-l+2,b-t+2);ctx.clip();
+  const dashes=[[],[6,4],[2,4],[9,4,2,4]];
+  values.forEach((ys,j)=>{
+    ctx.strokeStyle=series[j];ctx.lineWidth=j===0?2.8:1.75;ctx.setLineDash(dashes[j]);ctx.beginPath();let start=true;
+    ys.forEach((y,i)=>{
+      if(!Number.isFinite(y)){start=true;return;}
+      const position=l+i*(r-l)/(ys.length-1);
+      if(start){ctx.moveTo(position,Y(y));start=false;}else ctx.lineTo(position,Y(y));
+    });ctx.stroke();ctx.setLineDash([]);
+  });
+  line(ctx,X(cursor),t,X(cursor),b,ink,1,[3,3]);ctx.restore();
+  label(ctx,xlabel,(l+r)/2,h-7,ink,"center");
+  label(ctx,ylabel,l,15,ink);
+}
+function legend(view, labels) {
+  const box=$("div");box.className="legend";
+  labels.forEach((name,index)=>{
+    const item=$("span");item.className=["","dashed","dots","dashed"][index];
+    item.append($("i"),name);box.append(item);
+  });
+  view.figure.append(box);
+}
+function measurements(parent, values, existing) {
+  const list=existing || $("dl");list.className="numbers";
+  if(!existing) {
+    values.forEach(([key])=>{const box=$("div");box.append($("dt",key),$("dd"));list.append(box);});
+    parent.append(list);
+  }
+  values.forEach(([,value],i)=>{list.children[i].lastChild.textContent=value;});
+  return list;
+}
+function animate(t, draw, seconds) {
+  const group=$("div");group.className="actions transport";
+  const play=$("button",tr("Abspielen","Play")), reset=$("button",tr("Neustart","Reset"));
+  play.type=reset.type="button";play.dataset.primary="";play.setAttribute("aria-pressed","false");
+  group.append(play,reset);by("controls").append(group);
+  let frame=0, previous=null, elapsed=0;
+  const rate=(Number(t.input.max)-Number(t.input.min))/seconds;
+  function tick(stamp) {
+    if(previous!==null) elapsed+=rate*Math.min(.08,(stamp-previous)/1000);
+    previous=stamp;
+    if(elapsed>Number(t.input.max)) elapsed=Number(t.input.min);
+    t.input.value=String(elapsed);draw();frame=requestAnimationFrame(tick);
+  }
+  function stop() {
+    cancelAnimationFrame(frame);frame=0;previous=null;
+    play.textContent=tr("Abspielen","Play");play.setAttribute("aria-pressed","false");
+  }
+  play.onclick=()=>{
+    if(frame){stop();return;}
+    elapsed=t.value();play.textContent=tr("Pause","Pause");play.setAttribute("aria-pressed","true");
+    frame=requestAnimationFrame(tick);
+  };
+  reset.onclick=()=>{stop();t.input.value=t.input.min;draw();};
+  t.input.addEventListener("input",()=>{elapsed=t.value();});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();});
+}
+function cellState(n, omega, t, mode) {
+  const phase=omega*Math.sqrt(n)*t;
+  const center=mode==="center"?Math.cos(phase):0;
+  const centerIm=mode==="bright"?-Math.sin(phase):0;
+  const ring=mode==="bright"?Math.cos(phase)/Math.sqrt(n):0;
+  const ringIm=mode==="center"?-Math.sin(phase)/Math.sqrt(n):0;
+  const c=center*center+centerIm*centerIm;
+  return {c, r: mode==="dark"?1/n:ring*ring+ringIm*ringIm,
+    vector:i=>mode==="dark"?[Math.cos(2*Math.PI*i/n)/Math.sqrt(n),Math.sin(2*Math.PI*i/n)/Math.sqrt(n)]:[ring,ringIm]};
+}
+function value(tokens,x,p) {
+  const vars={x,p,e:Math.E,pi:Math.PI};
+  const operators={"+":(a,b)=>a+b,"-":(a,b)=>a-b,"*":(a,b)=>a*b,"/":(a,b)=>a/b,"**":(a,b)=>a**b};
+  const stack=[];
+  for(const token of tokens){
+    if(typeof token==="number")stack.push(token);
+    else if(Object.hasOwn(vars,token))stack.push(vars[token]);
+    else if(Object.hasOwn(operators,token)){const b=stack.pop();stack.push(operators[token](stack.pop(),b));}
+    else if(token==="neg")stack.push(-stack.pop());
+    else stack.push(Math[token](stack.pop()));
+  }
+  return stack[0];
+}
+// Trusted scene boundary. Styles, DOM, event registration and physical kernels
+// belong to MENTOR. The generated scene can only call this surface.
+let __budget=150000, __ready=false, __panels=0, __subscriptions=0, __playing=false;
+const __controls=new Set(), __views=new Set(), __contexts=new Set(), __captions=new Map();
+const __occupationViews=new Set();
+let __occupationDrawn=false;
+function __freeze(value){
+  if(value&&typeof value==="object"){
+    Object.values(value).forEach(__freeze);
+    Object.freeze(value);
+  }
+}
+__freeze(data);
+const __assert=(allowed,reason="Ungültiger Zeichenbefehl")=>{if(!allowed)throw Error(reason);};
+function __step(n=1){__budget-=n;__assert(__budget>0,"Zu viele Operationen in einem Bild.");}
+function __array(a){__assert(Array.isArray(a)&&a.length<=2048);return a;}
+function __at(a,key){
+  if(typeof key==="number"&&Number.isInteger(key))return __array(a)[key];
+  __assert(a===data.prompts&&["center","bright","dark"].includes(key));
+  return a[key];
+}
+function __plus(a,b){
+  __assert(["string","number"].includes(typeof a)&&["string","number"].includes(typeof b));
+  const result=a+b;
+  __assert(typeof result!=="string"||result.length<1024);
+  return result;
+}
+function __method(a,k,args){
+  __step();
+  if(k==="clearRect"){__assert(__contexts.has(a));__geom(args);return a.clearRect(...args);}
+  if(k==="value"||k==="show"){
+    __assert(__controls.has(a));
+    return k==="value"?a.value():a.show(__text(args[0]));
+  }
+  if(k==="vector"){__assert(typeof a.vector==="function"&&Number.isFinite(args[0]));return a.vector(args[0]);}
+  __array(a);
+  __step(a.length);
+  if(k==="slice"){__assert(args.every(Number.isFinite));return a.slice(...args);}
+  if(k==="flat"){
+    __assert(a.reduce((n,x)=>n+(Array.isArray(x)?x.length:1),0)<=2048);
+    return a.flat();
+  }
+  if(k==="push"){
+    __assert(a.length+args.length<=2048&&a!==series&&!Object.isFrozen(a)&&args.every(x=>typeof x==="number"||typeof x==="string"||
+      (Array.isArray(x)&&x.every(Number.isFinite))));
+    return a.push(...args);
+  }
+  __assert(["map","filter","forEach"].includes(k)&&typeof args[0]==="function");
+  return a[k](args[0]);
+}
+function __text(v){
+  __assert(typeof v==="string"||Number.isFinite(v),"Text erwartet.");
+  const text=String(v);
+  __assert(text.length<=520&&!/[<>]/.test(text),"Ungültige Beschriftung.");
+  return text;
+}
+function __setup(){__assert(!__ready,"Bedienelemente nur beim Aufbau anlegen.");}
+function __register(){
+  __setup();
+  __assert(++__subscriptions<=14,"Zu viele Interaktionen.");
+}
+function __control(id,title){
+  __setup();
+  __assert(__controls.size<4&&typeof id==="string"&&/^[a-zA-Z][\w-]{0,30}$/.test(id)&&!by(id),"Ungültiges oder doppeltes Bedienelement.");
+  __text(title);
+}
+function __view(v){__assert(__views.has(v));return v;}
+function __geom(values){__assert(values.every(v=>Number.isFinite(v)&&Math.abs(v)<1e7),"Nicht endliche Koordinate.");}
+function __tint(c){
+  __assert([ink,grid,muted,paper,...series].includes(c),"Bitte MENTORs Farbtokens verwenden.");
+  return c;
+}
+function __stroke(ctx,args,tint){
+  __step(4);__assert(__contexts.has(ctx));__geom(args);__tint(tint);
+}
+function __frame(fn){
+  __assert(typeof fn==="function");
+  return (...args)=>{__budget=150000;fn(...args);};
+}
+function __verifyOccupation(bounds,tracks){
+  const n=by("atoms").valueAsNumber, mode=by("initial").value;
+  const [center,ring]=tracks;
+  __assert(center.length===ring?.length&&center.length>=2,"Zwei Besetzungskurven erforderlich.");
+  for(let i=0;i<center.length;i++){
+    const time=bounds[0]+(bounds[1]-bounds[0])*i/(center.length-1);
+    const expected=cellState(n,data.preset.omega,time,mode);
+    __assert(Math.abs(center[i]-expected.c)<1e-7&&Math.abs(ring[i]-n*expected.r)<1e-7,
+      "Die Besetzungskurven weichen vom Atomringmodell ab.");
+  }
+  __occupationDrawn=true;
+}
+function __render(draw){
+  const run=__frame(draw);
+  return ()=>{
+    __occupationDrawn=false;
+    run();
+    __assert(data.model!=="atomring"||__occupationDrawn,"Die Zeitentwicklung der Besetzung fehlt.");
+  };
+}
+const __api={
+  tr,number:(n,p=2)=>{__assert(Number.isFinite(n)&&Number.isInteger(p)&&p>=0&&p<=8);return number(n,p);},
+  heading:(key,de,english)=>data.presentation.headings?.[key]?.[data.lang]||tr(de,english),
+  slider(id,title,min,max,step,start){
+    __control(id,title);__geom([min,max,step,start]);__assert(max>min&&step>0&&start>=min&&start<=max);
+    const v=slider(id,title,min,max,step,start);__controls.add(v);return v;
+  },
+  choice(id,title,rows,start){
+    __control(id,title);__assert(__array(rows).length>0&&rows.length<=12);
+    const input=options(id,title,rows.map(r=>[__text(__array(r)[0]),__text(r[1])]));
+    if(start!==undefined)input.value=__text(start);
+    const v={input,value:()=>input.value};__controls.add(v);return v;
+  },
+  panel(title,w,h,caption,wide=false){
+    __setup();__assert(++__panels<=6&&Number.isInteger(w)&&w>=160&&w<=1100&&
+      Number.isInteger(h)&&h>=80&&h<=650&&typeof wide==="boolean","Unzulässige Diagrammgröße oder Diagrammanzahl.");
+    const v=panel(__text(title),w,h,caption?__text(caption):null,wide);
+    __views.add(v);__contexts.add(v.ctx);return v;
+  },
+  formatPanel(v,key){
+    __setup();__assert(["population-curve","phasors","wide"].includes(key));
+    __view(v).figure.classList.add(key);
+    if(key==="population-curve"&&data.model==="atomring")__occupationViews.add(v);
+  },
+  first(v){__setup();by("panels").prepend(__view(v).figure);},
+  showDetails(){__setup();document.querySelector(".observation").open=true;},
+  note(text){__register();by("observation").after($("p",__text(text)));},
+  observe(text){by("observation").textContent=__text(text);},
+  caption(v,text){
+    if(!__captions.has(v)){const el=$("figcaption");__view(v).figure.append(el);__captions.set(v,el);}
+    __captions.get(v).textContent=__text(text);
+  },
+  legend(v,names){__register();__assert(__array(names).length<=4);legend(__view(v),names.map(__text));},
+  readout(v,title){
+    __register();const values=$("details");values.className="measurements";
+    values.append($("summary",__text(title)));__view(v).figure.append(values);
+    values.hidden=data.presentation.detail==="minimal";
+    const host={figure:values};__views.add(host);return host;
+  },
+  readings(v,rows){
+    __assert(__array(rows).length<=8);
+    const parent=__view(v).figure;
+    v.measures=measurements(parent,rows.map(row=>[__text(__array(row)[0]),__text(row[1])]),v.measures);
+  },
+  sampled(n,fn){
+    __assert(Number.isInteger(n)&&n>=1&&n<=1024&&typeof fn==="function");__step(n);
+    return Array.from({length:n},(_,i)=>fn(i));
+  },
+  minimum:a=>Math.min(...__array(a)),maximum:a=>Math.max(...__array(a)),
+  cellState(n,omega,t,mode){
+    __assert(Number.isInteger(n)&&n>=3&&n<=16&&Number.isFinite(omega)&&Number.isFinite(t)&&["center","bright","dark"].includes(mode));
+    return cellState(n,omega,t,mode);
+  },
+  value(tokens,x,p){
+    __assert(data.curve?.series.some(s=>s.tokens===tokens));__step(tokens.length);return value(tokens,x,p);
+  },
+  line(c,x,y,u,v,tint,width=1,dash=[]){
+    __stroke(c,[x,y,u,v,width],tint);__assert(width>=.2&&width<=6&&__array(dash).length<=8&&dash.every(n=>n>0&&n<=32));
+    line(c,x,y,u,v,tint,width,dash);
+  },
+  circle(c,x,y,r,tint,outline){
+    __stroke(c,[x,y,r],tint);__assert(r>=0&&r<=1100);if(outline)__tint(outline);circle(c,x,y,r,tint,outline);
+  },
+  label(c,text,x,y,tint=muted,align="left",size=14){
+    __stroke(c,[x,y,size],tint);__assert(size>=10&&size<=28&&["left","center","right"].includes(align));
+    label(c,__text(text),x,y,tint,align,size);
+  },
+  arrow(c,x,y,dx,dy,tint){__stroke(c,[x,y,dx,dy],tint);arrow(c,x,y,dx,dy,tint);},
+  chart(v,bounds,range,tracks,cursor,xlabel,ylabel){
+    __assert(__array(tracks).length>0&&tracks.length<=4);
+    for(const axis of [bounds,range]){
+      __assert(__array(axis).length===2&&axis[1]>axis[0]&&axis.every(x=>Number.isFinite(x)&&Math.abs(x)<=1.2e9));
+    }
+    for(const values of tracks){__step(__array(values).length);__assert(values.length>=2&&values.every(x=>typeof x==="number"));}
+    if(__occupationViews.has(v))__verifyOccupation(bounds,tracks);
+    __geom([cursor]);chart(__view(v),bounds,range,tracks,cursor,__text(xlabel),__text(ylabel));
+  },
+  watch(controls,draw){
+    for(const v of __array(controls)){
+      __register();__assert(__controls.has(v));const render=__render(draw);
+      v.input.addEventListener("input",()=>render());
+    }
+  },
+  playback(t,draw,seconds){
+    __register();__assert(!__playing&&__controls.has(t)&&Number.isFinite(seconds)&&seconds>=2&&seconds<=40);
+    __playing=true;animate(t,__render(draw),seconds);
+  },
+  drag(view,handler){
+    __register();
+    const canvas=__view(view).ctx.canvas, notify=__frame(handler);
+    canvas.style.touchAction="none";canvas.style.cursor="grab";canvas.tabIndex=0;
+    let active=null;
+    canvas.addEventListener("pointerdown",e=>{
+      if(active)return;
+      active=[e.pointerId,e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);canvas.style.cursor="grabbing";
+    });
+    canvas.addEventListener("pointermove",e=>{
+      if(!active||active[0]!==e.pointerId)return;
+      const dx=e.clientX-active[1],dy=e.clientY-active[2];active=[e.pointerId,e.clientX,e.clientY];notify(dx,dy);
+    });
+    canvas.addEventListener("lostpointercapture",()=>{active=null;canvas.style.cursor="grab";});
+    canvas.addEventListener("keydown",e=>{
+      const delta={ArrowLeft:[-6,0],ArrowRight:[6,0],ArrowDown:[0,6],ArrowUp:[0,-6]}[e.key];
+      if(Array.isArray(delta)){e.preventDefault();notify(...delta);}
+    });
+  }
+};
+
+{
+const v_preset=(data).preset;
+const v_presentation=(data).presentation;
+const v_mode=__api.choice(("initial"),__api.tr(("Anfangszustand"),("Initial state")),[[("center"),__api.tr(("Zentralatom"),("Centre"))],[("bright"),("Bright")],[("dark"),("Dark")]],((v_presentation).initial || ("center")));
+const v_N=__api.slider(("atoms"),__api.tr(("Ringatome N"),("Ring atoms N")),(3),(16),(1),(v_preset).n);
+const v_t=__api.slider(("time"),__api.tr(("Zeit 𝑡"),("Time 𝑡")),(0),(6),(0.005),(0),("timeline"));
+const v_ring=__api.panel(__api.heading(("population"),("Besetzung"),("Population")),(370),(244));
+const v_curves=__api.panel(__api.heading(("evolution"),("Zeitentwicklung"),("Time evolution")),(510),(244));
+__api.formatPanel(v_curves,("population-curve"));
+__api.legend(v_curves,[__api.tr(("Zentrum"),("Centre")),("Ring")]);
+if(((v_presentation).detail === ("context"))){__api.showDetails();}
+__api.note(__plus(__plus(__api.tr(("Kopplung ω = "),("Coupling ω = ")),__api.number((v_preset).omega)),(" rad/s")));
+let v_samples,v_previousN,v_previousMode;
+function v_draw(){__step();{const v_n=__method(v_N,"value",[]),v_omega=(v_preset).omega,v_time=__method(v_t,"value",[]),v_state=__method(v_mode,"value",[]);
+__method(v_N,"show",[v_n]);
+__method(v_t,"show",[__api.number(v_time,(2))]);
+const v_s=__api.cellState(v_n,v_omega,v_time,v_state),v_ctx=(v_ring).ctx;
+__method(v_ctx,"clearRect",[(0),(0),(v_ring).width,(v_ring).height]);
+const v_x=((v_ring).width / (2)),v_y=((v_ring).height / (2)),v_R=(88);
+__api.circle(v_ctx,v_x,v_y,v_R,paper,grid);
+const v_points=__api.sampled(v_n,(function (v_k){__step();{const v_angle=((((2) * Math.PI) * v_k) / v_n);
+return [__plus(v_x,(v_R * Math.cos(v_angle))),(v_y - (v_R * Math.sin(v_angle)))];}}));
+for(let v_i=(1);(v_i <= v_n);(v_i++)){__step();{const [v_px,v_py]=__at(v_points,(v_i - (1)));
+__api.line(v_ctx,v_x,v_y,v_px,v_py,grid);}}
+for(let v_i=(1);(v_i <= v_n);(v_i++)){__step();{const [v_px,v_py]=__at(v_points,(v_i - (1)));
+__api.circle(v_ctx,v_px,v_py,(11),paper,grid);
+__api.circle(v_ctx,v_px,v_py,((26) * Math.sqrt((v_s).r)),__at(series,(1)));}}
+__api.circle(v_ctx,v_x,v_y,(26),paper,grid);
+__api.circle(v_ctx,v_x,v_y,((26) * Math.sqrt((v_s).c)),__at(series,(0)));
+if(((v_n !== v_previousN) || (v_state !== v_previousMode))){{const v_sample=__api.sampled((241),(function (v_i){__step();return __api.cellState(v_n,v_omega,(v_i / (40)),v_state);}));
+(v_samples=[__method(v_sample,"map",[(function (v_q){__step();return (v_q).c;})]),__method(v_sample,"map",[(function (v_q){__step();return (v_n * (v_q).r);})])]);
+(v_previousN=v_n);
+(v_previousMode=v_state);
+__api.observe(__at((data).prompts,v_state));}}
+__api.chart(v_curves,[(0),(6)],[(0),(1)],v_samples,v_time,__api.tr(("Zeit 𝑡"),("Time 𝑡")),("𝑃"));}}
+__api.watch([v_N,v_t,v_mode],v_draw);
+__api.playback(v_t,v_draw,((v_presentation).sequence_seconds || (6)));
+v_draw();
+}
+__ready=true;
+__assert(data.model!=="atomring"||__occupationDrawn,"Die Zeitentwicklung der Besetzung fehlt.");
+})();
+</script></body></html>
