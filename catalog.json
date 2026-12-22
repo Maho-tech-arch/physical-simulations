@@ -1,10 +1,67 @@
 {
   "schema_version": 1,
   "categories": [
-    {"id":"classical-mechanics","title":{"de":"Klassische Mechanik","en":"Classical mechanics"}},
-    {"id":"quantum-mechanics","title":{"de":"Quantenmechanik","en":"Quantum mechanics"}},
-    {"id":"mmp","title":{"de":"Mathematische Methoden der Physik","en":"Mathematical methods of physics"}},
-    {"id":"electrodynamics","title":{"de":"Elektrodynamik","en":"Electrodynamics"}}
+    {
+      "id": "classical-mechanics",
+      "title": {
+        "de": "Klassische Mechanik",
+        "en": "Classical mechanics"
+      }
+    },
+    {
+      "id": "quantum-mechanics",
+      "title": {
+        "de": "Quantenmechanik",
+        "en": "Quantum mechanics"
+      }
+    },
+    {
+      "id": "mmp",
+      "title": {
+        "de": "Mathematische Methoden der Physik",
+        "en": "Mathematical methods of physics"
+      }
+    },
+    {
+      "id": "electrodynamics",
+      "title": {
+        "de": "Elektrodynamik",
+        "en": "Electrodynamics"
+      }
+    }
   ],
-  "simulations": []
+  "simulations": [
+    {
+      "category": "quantum-mechanics",
+      "description": {
+        "de": "Alle Atome haben dieselbe Energie. Das Zentrum koppelt gleich stark an jedes Ringatom; die Ringatome koppeln nicht untereinander. Vergleiche Atomring, Zentralbesetzung P₀(t) und komplexe Zeiger.",
+        "en": "All atoms have the same energy. The center couples equally to each ring atom; ring atoms do not couple to one another. Compare the atom ring, center population P₀(t), and complex phasors."
+      },
+      "exercise": {
+        "de": "simulations/atomring/exercise-de.pdf",
+        "en": "simulations/atomring/exercise-en.pdf"
+      },
+      "id": "atomring",
+      "preview": {
+        "alt": {
+          "de": "Wann addieren sich die Ringamplituden?",
+          "en": "When do the ring amplitudes add up?"
+        },
+        "caption": {
+          "de": "Zentrum, Ring und zeitabhängige Besetzung",
+          "en": "Centre, ring and time-dependent population"
+        },
+        "src": "simulations/atomring/preview.png"
+      },
+      "simulation": {
+        "de": "simulations/atomring/de.html",
+        "en": "simulations/atomring/en.html"
+      },
+      "title": {
+        "de": "Wann addieren sich die Ringamplituden?",
+        "en": "When do the ring amplitudes add up?"
+      },
+      "version": "1.0.2"
+    }
+  ]
 }
