@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mahir Giersberg | Theoretische Physik</title>
+<meta name="description" content="Interaktive Simulationen zur theoretischen Physik und Quantenmechanik.">
+<style>
+:root{
+ color-scheme:light;--paper:#fbfaf7;--ink:#24302e;--muted:#58615b;
+ --link:#215c51;--line:#cbd1c8;--serif:Georgia,"Times New Roman",serif;
+ --sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{font-size:16px}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.65 var(--sans);min-height:100vh;display:flex;flex-direction:column}
+.wrap{width:min(100%,1040px);padding-inline:48px;margin-inline:auto}
+a{color:var(--link);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+button:focus-visible,a:focus-visible{outline:2px solid var(--link);outline-offset:4px}
+h1,h2,h3,p,figure{margin:0}
+header .wrap{padding-top:47px;padding-bottom:24px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;justify-content:space-between;gap:24px}
+.identity{display:flex;flex-direction:column;gap:4px}
+.name{font:normal 1.65rem/1.25 var(--serif);letter-spacing:-.3px}
+.affiliation{font-size:.875rem;color:var(--muted)}
+.language{font-size:.875rem;display:flex;align-items:baseline;gap:9px;padding-top:4px;white-space:nowrap;color:var(--muted)}
+.language button{font:inherit;background:transparent;border:0;padding:2px 0;color:var(--link);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.language button[aria-pressed="true"]{font-weight:600;color:var(--ink);text-decoration:none}
+.language span[aria-hidden]{color:#a1aaa2}
+main{flex:1}
+.topic{padding:42px 0 24px;font:normal 1.8rem/1.25 var(--serif);letter-spacing:-.4px;color:var(--ink)}
+.entry{display:grid;grid-template-columns:minmax(0,1fr) 274px;gap:46px;align-items:start;padding:9px 0 60px}
+.entry h2{display:inline;font:normal 1.37rem/1.3 var(--serif)}
+.description{font-size:.94rem;color:var(--muted);max-width:610px}.description summary{cursor:pointer;width:fit-content;color:var(--ink);font:normal 1.37rem/1.3 var(--serif);text-underline-offset:3px}.description summary::marker{font-size:.75em;color:var(--link)}.description summary:hover h2{text-decoration:underline;text-decoration-color:var(--link);text-decoration-thickness:1px}.description summary:focus-visible{outline:2px solid var(--link);outline-offset:4px}.description .summary{line-height:1.72;max-width:610px;color:var(--ink);font-size:1rem;margin-top:12px}
+.links{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:21px;font-size:.94rem}
+.links .mainlink{font-weight:600}
+.preview{margin-top:-2px;max-width:274px;width:100%;text-align:center}
+.preview img{display:block;width:100%;height:auto;object-fit:contain;max-height:270px}.empty{padding:42px 0;color:var(--muted);font:1.04rem/1.6 var(--sans)}.entry:not(:has(.preview)){grid-template-columns:1fr}.entry+.entry{padding-top:12px;border-top:1px solid var(--line)}
+figcaption{color:var(--muted);font:italic .875rem/1.4 var(--serif);margin-top:5px}
+footer .wrap{border-top:1px solid var(--line);padding-top:26px;padding-bottom:42px}
+.imprint{display:flex;justify-content:space-between;gap:24px;align-items:baseline}
+.imprint address{display:contents;font-style:normal}
+.contact-name{font-weight:500;line-height:1.55;font-size:.92rem}
+.contact-label{font-size:.85rem;color:var(--muted);display:inline;margin-right:8px}
+.contact-email{min-width:0;font-size:.875rem;overflow-wrap:anywhere;line-height:1.6}
+@media(min-width:1200px){header .wrap,footer .wrap{padding-inline:0;width:944px}main.wrap{padding-inline:0;width:944px}}
+@media(max-width:720px){
+ .wrap{padding-inline:25px}header .wrap{padding-top:28px;padding-bottom:20px}
+ .name{font-size:1.45rem}
+.entry{grid-template-columns:1fr;gap:28px;padding-bottom:36px}
+ .topic{font-size:1.62rem;padding-top:32px}.entry h2,.description summary{font-size:1.28rem}.preview{max-width:240px;justify-self:start}
+ .imprint{flex-direction:column;align-items:flex-start;gap:7px}.contact-email{margin-top:3px}
+ footer .wrap{padding-top:23px;padding-bottom:28px}
+}
+@media(max-width:360px){.wrap{padding-inline:18px}.name{font-size:1.33rem}.language{gap:6px}.entry h2,.description summary{font-size:1.25rem}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="identity">
+  <div class="name">Mahir Giersberg, M.Sc.</div>
+  <div class="affiliation" data-de="Theoretische Physik" data-en="Theoretical Physics">Theoretische Physik</div>
+ </div>
+ <div class="language" id="language" aria-label="Sprache"><button id="de" aria-pressed="true" lang="de" aria-label="Deutsch">DE</button><span aria-hidden="true">/</span><button id="en" aria-pressed="false" lang="en" aria-label="English">EN</button></div>
+</div></header>
+<main class="wrap" id="catalog" aria-live="polite">
+ <p class="empty" id="catalog-status">Noch keine Simulationen veröffentlicht.</p>
+</main>
+<footer id="contact"><div class="wrap imprint">
+ <address>
+  <div class="contact-name">Mahir Giersberg, M.Sc.</div>
+  <div class="contact-email"><span class="contact-label" data-de="E-Mail:" data-en="Email:">E-Mail:</span><a href="mailto:mahir.giersberg@itp1.uni-stuttgart.de">mahir.giersberg@itp1.uni-stuttgart.de</a></div>
+ </address>
+</div></footer>
+<script src="catalog.js" defer></script>
+</body>
+</html>
