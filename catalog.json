@@ -34,12 +34,8 @@
     {
       "category": "quantum-mechanics",
       "description": {
-        "de": "Alle Atome haben dieselbe Energie. Das Zentrum koppelt gleich stark an jedes Ringatom; die Ringatome koppeln nicht untereinander. Vergleiche Atomring und Zentralbesetzung P₀(t).",
-        "en": "All atoms have the same energy. The center couples equally to each ring atom; ring atoms do not couple to one another. Compare the atom ring and the center population P₀(t)."
-      },
-      "exercise": {
-        "de": "simulations/atomring/exercise-de.pdf",
-        "en": "simulations/atomring/exercise-en.pdf"
+        "de": "In den Zuständen Bright und Dark ist die Anregung anfangs gleichmäßig über den Ring verteilt. Bei Bright haben die Wahrscheinlichkeitsamplituden dieselbe Phase und verstärken sich am Zentralatom. Die Anregung wandert zur Mitte und wieder zurück. Bei Dark sind die Phasen so versetzt, dass sich die Beiträge dort genau aufheben. Das Zentralatom bleibt unbesetzt ($P_0(t)=0$).",
+        "en": "In both the bright and dark states, the excitation starts out evenly spread around the ring. In the bright state, the probability amplitudes are in phase and reinforce one another at the central atom. The excitation moves to the centre and back. In the dark state, the phases are arranged so that the contributions cancel at the centre, leaving it unoccupied ($P_0(t)=0$)."
       },
       "id": "atomring",
       "preview": {

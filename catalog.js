@@ -1,13 +1,28 @@
 "use strict";
 const catalogElement = document.querySelector("#catalog");
 const strings = {
-  de: {empty:"Noch keine Simulationen veröffentlicht.", loading:"Simulationen werden geladen.", error:"Die Simulationsliste konnte nicht geladen werden.", open:"Simulation öffnen", download:"HTML-Datei herunterladen", exercise:"Aufgabe", solution:"Lösung", site:"Theoretische Physik", language:"Sprache"},
-  en: {empty:"No simulations published yet.", loading:"Loading simulations.", error:"The simulation list could not be loaded.", open:"Open simulation", download:"Download HTML file", exercise:"Exercise", solution:"Solution", site:"Theoretical Physics", language:"Language"}
+  de: {empty:"Noch keine Simulationen veröffentlicht.", loading:"Simulationen werden geladen.", error:"Die Simulationsliste konnte nicht geladen werden.", open:"Simulation öffnen", download:"HTML-Datei herunterladen", solution:"Lösung", site:"Theoretische Physik", language:"Sprache"},
+  en: {empty:"No simulations published yet.", loading:"Loading simulations.", error:"The simulation list could not be loaded.", open:"Open simulation", download:"Download HTML file", solution:"Solution", site:"Theoretical Physics", language:"Language"}
 };
 const languages=["de","en"];
 let lang="de", catalog=null, failed=false;
 function localText(v){return typeof v?.[lang]==="string" ? v[lang] : (typeof v?.de==="string" ? v.de : v?.en||"");}
 function el(tag, cls, text){const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;}
+// Use plain text for prose. Only the short inline expression goes through Temml.
+function abstractText(text){
+ const paragraph=el("p","summary",text);
+ const match=/^([^$]*)\$([^$\n]{1,90})\$([^$]*)$/.exec(text);
+ if(!match||!window.temml)return paragraph;
+ const formula=el("span","formula");
+ try{
+  window.temml.render(match[2],formula,{displayMode:false,trust:false,strict:true,throwOnError:true,
+   maxExpand:120,maxSize:[8,64],macros:{}});
+  if(!formula.querySelector("math")||formula.querySelectorAll("*").length>360||
+     formula.querySelector("a,img,script,style,svg,iframe,annotation-xml,[href],[src]"))return paragraph;
+  paragraph.replaceChildren(match[1],formula,match[3]);
+ }catch{ /* Keep the original text readable if the expression is unsupported. */ }
+ return paragraph;
+}
 function pathFor(id, value){
  if(typeof value!=="string" || !/^[a-z0-9][a-z0-9-]*$/.test(id))return null;
  const prefix="simulations/"+id+"/";
@@ -39,11 +54,10 @@ function render(){
    const article=el("article","entry"),content=el("div"),details=el("details","description");
    details.dataset.id=item.id;details.open=opened.has(item.id);
    const summary=el("summary"),title=el("h2","",localText(item.title));summary.append(title);details.append(summary);
-   details.append(el("p","summary",localText(item.description)));
+   details.append(abstractText(localText(item.description)));
    const links=el("div","links"),sim=itemPath(item,"simulation");
    appendLink(links,sim,t.open,false,true);appendLink(links,sim,t.download,true);
-   const task=itemPath(item,"exercise");const solution=itemPath(item,"solution");
-   appendLink(links,task,t.exercise);appendLink(links,solution,t.solution);
+   appendLink(links,itemPath(item,"solution"),t.solution);
    details.append(links);content.append(details);article.append(content);
    const imagePath=pathFor(item.id,item.preview?.src);
    if(imagePath){
