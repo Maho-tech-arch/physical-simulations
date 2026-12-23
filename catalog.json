@@ -57,7 +57,11 @@
         "de": "Atomring",
         "en": "Atomic ring"
       },
-      "version": "1.0.4"
+      "version": "1.0.4",
+      "exercise": {
+        "de": "simulations/atomring/exercise-de.pdf",
+        "en": "simulations/atomring/exercise-en.pdf"
+      }
     },
     {
       "category": "quantum-mechanics",
@@ -85,7 +89,11 @@
         "de": "Spin im rotierenden Magnetfeld: Laborsystem und mitrotierendes System",
         "en": "Spin in a rotating magnetic field: laboratory and co-rotating frame"
       },
-      "version": "1.0.1"
+      "version": "1.0.1",
+      "exercise": {
+        "de": "simulations/visual-83fe522e7e82f162c0cf7f56/exercise-de.pdf",
+        "en": "simulations/visual-83fe522e7e82f162c0cf7f56/exercise-en.pdf"
+      }
     }
   ]
 }

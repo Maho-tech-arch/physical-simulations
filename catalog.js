@@ -1,8 +1,8 @@
 "use strict";
 const catalogElement = document.querySelector("#catalog");
 const strings = {
-  de: {empty:"Noch keine Simulationen veröffentlicht.", loading:"Simulationen werden geladen.", error:"Die Simulationsliste konnte nicht geladen werden.", open:"Simulation öffnen", download:"HTML-Datei herunterladen", solution:"Lösung", site:"Theoretische Physik", language:"Sprache"},
-  en: {empty:"No simulations published yet.", loading:"Loading simulations.", error:"The simulation list could not be loaded.", open:"Open simulation", download:"Download HTML file", solution:"Solution", site:"Theoretical Physics", language:"Language"}
+  de: {empty:"Noch keine Simulationen veröffentlicht.", loading:"Simulationen werden geladen.", error:"Die Simulationsliste konnte nicht geladen werden.", open:"Simulation öffnen", download:"HTML-Datei herunterladen", exercise:"Übungsaufgabe (PDF)", solution:"Lösung", site:"Theoretische Physik", language:"Sprache"},
+  en: {empty:"No simulations published yet.", loading:"Loading simulations.", error:"The simulation list could not be loaded.", open:"Open simulation", download:"Download HTML file", exercise:"Exercise (PDF)", solution:"Solution", site:"Theoretical Physics", language:"Language"}
 };
 const languages=["de","en"];
 let lang="de", catalog=null, failed=false;
@@ -56,7 +56,10 @@ function render(){
    const summary=el("summary"),title=el("h2","",localText(item.title));summary.append(title);details.append(summary);
    details.append(abstractText(localText(item.description)));
    const links=el("div","links"),sim=itemPath(item,"simulation");
-   appendLink(links,sim,t.open,false,true);appendLink(links,sim,t.download,true);
+   appendLink(links,sim,t.open,false,true);
+   const exercise=itemPath(item,"exercise");
+   if(exercise && /\.pdf$/i.test(exercise))appendLink(links,exercise,t.exercise);
+   appendLink(links,sim,t.download,true);
    appendLink(links,itemPath(item,"solution"),t.solution);
    details.append(links);content.append(details);article.append(content);
    const imagePath=pathFor(item.id,item.preview?.src);
