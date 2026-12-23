@@ -34,14 +34,14 @@
     {
       "category": "quantum-mechanics",
       "description": {
-        "de": "In den Zuständen Bright und Dark ist die Anregung anfangs gleichmäßig über den Ring verteilt. Bei Bright haben die Wahrscheinlichkeitsamplituden dieselbe Phase und verstärken sich am Zentralatom. Die Anregung wandert zur Mitte und wieder zurück. Bei Dark sind die Phasen so versetzt, dass sich die Beiträge dort genau aufheben. Das Zentralatom bleibt unbesetzt ($P_0(t)=0$).",
-        "en": "In both the bright and dark states, the excitation starts out evenly spread around the ring. In the bright state, the probability amplitudes are in phase and reinforce one another at the central atom. The excitation moves to the centre and back. In the dark state, the phases are arranged so that the contributions cancel at the centre, leaving it unoccupied ($P_0(t)=0$)."
+        "de": "Ein Ring aus 3 bis 16 Atomen umgibt ein Zentralatom. Jedes Ringatom ist gleich stark an das Zentrum gekoppelt. Zwischen den Ringatomen gibt es keine direkte Kopplung. Die Simulation zeigt, wie sich ein einzelnes Elektron über die Atome verteilt. Je größer die farbige Fläche an einem Atom, desto wahrscheinlicher findet man es dort. Die blaue Kurve zeigt die Wahrscheinlichkeit $P_0(t)$ für das Zentrum im Zeitverlauf, die gestrichelte für den gesamten Ring. Bei Bright und Dark ist das Elektron anfangs gleichmäßig über den Ring verteilt. Bei Bright verstärken sich die Amplituden im Zentrum und die blaue Kurve steigt bis auf eins. Bei Dark heben sie sich dort auf und die Kurve bleibt bei null.",
+        "en": "A ring of 3 to 16 atoms surrounds a central atom. Each ring atom couples equally to the centre, with no direct coupling between ring atoms. The simulation shows how a single electron is distributed across the atoms. The larger the coloured area at an atom, the more likely you are to find the electron there. The blue curve tracks the probability $P_0(t)$ of finding it at the centre over time. The dashed curve gives the probability for the ring as a whole. In both the bright and dark states, the electron starts out evenly spread around the ring. In the bright state, the amplitudes reinforce one another at the centre and the blue curve rises to one. In the dark state, they cancel and the curve stays at zero."
       },
       "id": "atomring",
       "preview": {
         "alt": {
-          "de": "Wann addieren sich die Ringamplituden?",
-          "en": "When do the ring amplitudes add up?"
+          "de": "Atomring",
+          "en": "Atomic ring"
         },
         "caption": {
           "de": "Zentrum, Ring und zeitabhängige Besetzung",
@@ -54,10 +54,10 @@
         "en": "simulations/atomring/en.html"
       },
       "title": {
-        "de": "Wann addieren sich die Ringamplituden?",
-        "en": "When do the ring amplitudes add up?"
+        "de": "Atomring",
+        "en": "Atomic ring"
       },
-      "version": "1.0.3"
+      "version": "1.0.4"
     }
   ]
 }
