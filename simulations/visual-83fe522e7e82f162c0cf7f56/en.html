@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-E1+mZ0m2QPfzfh9+gzAQPLf5eAafzOspjVxqBXSLbmA='; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="A two-level system (spin 1/2) sits in a static field B₀ along z and a weaker field B₁ that rotates in the xy-plane with angular frequency ω₀. Initially only the lower level is occupied, so the Bloch vector points to the south pole. The left Bloch sphere shows the laboratory frame: B₁ circulates and the tip of the Bloch vector traces a spiral. The dashed co-rotating axes turn together with B₁. The transformation V† leads to the middle sphere. There these axes stand still, and the same state precesses on a simple circle about the constant effective field B_eff. On the right, the disc areas on the two levels show the occupation probabilities. The empty ring at the upper level marks the largest occupation that can be reached, and the vertical arrow compares the energy ħω₀ with the level spacing E₀. The control changes the detuning through ω₀ at fixed E₀ = 8a. With detuning, B_eff acquires a z-component, the precession axis tilts, and the circle misses the north pole. The transfer then stays incomplete, but the oscillation becomes faster. The graph shows the transition probability together with its upper limit. Time is given in units of ħ/a with a ﹥ 0. The field arrows represent the vector h in H = h·σ. B₁ and B_eff share one scale, while B₀ is drawn shortened."><title>Spin in a rotating magnetic field: laboratory and co-rotating frame</title><style>html,:host{--science-navy:#060F1B;--science-ink:#ECF8FF;--science-muted:#A9C5D5;--science-line:#29465C;--science-paper:#0D2131;--science-mist:#060F1B;--science-ice:#C5E7FF;--science-wave:#8CEBD8;--science-focus:#A9EAFF;--science-series-0:#77CBFF;--science-series-1:#8CEBD8;--science-series-2:#D8B6FF;--science-series-3:#FFC888;--science-font:Avenir Next, system-ui, sans-serif;--science-radius:16px}*{box-sizing:border-box}
+:root{color-scheme:dark}
+body{min-height:100vh;margin:0;color:var(--science-ink);background:radial-gradient(ellipse at 47% 4%,#15384e,transparent 58%),var(--science-mist);
+ font:15px/1.45 var(--science-font)}
+main{max-width:1060px;margin:auto;padding:clamp(12px,3vw,34px)}
+h1,h2,p,figure,dl{margin:0}
+header{margin-bottom:13px}
+h1{font:400 clamp(1.42rem,3.8vw,2.52rem)/1.1 var(--science-font);letter-spacing:-.03em}
+h2{font:500 clamp(.89rem,1.9vw,1.08rem)/1.2 var(--science-font)}
+button,select{font:inherit;color:inherit;background:var(--science-paper);border:1px solid var(--science-line);
+ border-radius:100px;min-height:36px;padding:4px 11px}
+button{cursor:pointer}button[aria-pressed=true],button:hover{border-color:var(--science-focus)}
+button[data-primary]{background:var(--science-ice);color:var(--science-navy);border-color:transparent}
+:focus-visible{outline:2px solid var(--science-focus);outline-offset:3px}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));align-items:end;gap:8px 17px;
+ padding:8px 0 12px;border-bottom:1px solid var(--science-line)}
+.controls label{display:grid;gap:4px;min-width:0;color:var(--science-muted);font-size:.87rem}
+.controls select,.controls input{width:100%;min-width:0}
+.controls label span{display:flex;justify-content:space-between;gap:8px}
+input[type=range]{margin:6px 0;accent-color:var(--science-focus)}
+output,.numbers dd{color:var(--science-ink);font-variant-numeric:tabular-nums}
+.actions{display:flex;justify-content:flex-end;align-items:end;gap:6px;flex-wrap:wrap}
+.panels{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:10px;margin:12px 0}
+.panel{position:relative;min-width:0;padding:clamp(9px,1.7vw,17px);border:1px solid var(--science-line);border-radius:16px;
+ background:radial-gradient(ellipse at 50% 68%,#15364c65,transparent 71%),#0917249c}
+.wide{grid-column:1/-1}
+.panels:has(.system:not(.wide)){grid-template-columns:minmax(0,12fr) minmax(0,13fr)}
+.system.wide canvas,.panel.system:only-child canvas{width:min(100%,660px);margin:auto}
+@media(max-width:760px){.panels:has(.system:not(.wide)){grid-template-columns:minmax(0,1fr)}}
+canvas{display:block;width:100%;height:auto}.panel figcaption{color:var(--science-muted);font-size:.83rem}
+.legend,.numbers{display:flex;gap:6px 14px;flex-wrap:wrap;color:var(--science-muted);font-size:.81rem}
+.legend span,.numbers div{display:flex;align-items:center;gap:6px}
+.legend i{width:14px;height:2px;display:inline-block;background:var(--science-series-0)}
+.legend .dashed i{background:repeating-linear-gradient(90deg,var(--science-series-1) 0 5px,transparent 5px 8px)}
+.legend .dots i{background:repeating-linear-gradient(90deg,var(--science-series-2) 0 2px,transparent 2px 5px)}
+.numbers dd,.numbers dt{margin:0}
+.population-curve .numbers{position:absolute;top:clamp(9px,1.7vw,17px);right:clamp(9px,1.7vw,17px)}
+.phasors{text-align:center}
+.phasors canvas{width:min(100%,540px);margin:auto}
+.phasors h2{position:absolute;left:clamp(9px,1.7vw,17px);top:clamp(9px,1.7vw,17px)}
+.observation,.measurements{font-size:.84rem;color:var(--science-muted)}
+.observation summary,.measurements summary{cursor:pointer;padding:5px 0;color:var(--science-ice)}
+.observation p{max-width:68ch;margin:5px 0 0}.math{font-family:Georgia,serif;color:var(--science-ink)}
+@media(max-width:680px){
+  .controls{grid-template-columns:1fr 1fr}.actions{justify-content:flex-start}
+  .panels{grid-template-columns:1fr}
+  .panel{padding:10px}
+  .phasors h2{position:static;text-align:left}
+}
+</style></head><body><main><header><h1>Spin in a rotating magnetic field: laboratory and co-rotating frame</h1></header><div class="controls" id="controls" role="group" aria-label="Controls"></div><noscript>The interactive controls require JavaScript.</noscript><div class="panels" id="panels"></div><details class="observation"><summary>About the model</summary><p>A two-level system (spin 1/2) sits in a static field B₀ along z and a weaker field B₁ that rotates in the xy-plane with angular frequency ω₀. Initially only the lower level is occupied, so the Bloch vector points to the south pole. The left Bloch sphere shows the laboratory frame: B₁ circulates and the tip of the Bloch vector traces a spiral. The dashed co-rotating axes turn together with B₁. The transformation V† leads to the middle sphere. There these axes stand still, and the same state precesses on a simple circle about the constant effective field B_eff. On the right, the disc areas on the two levels show the occupation probabilities. The empty ring at the upper level marks the largest occupation that can be reached, and the vertical arrow compares the energy ħω₀ with the level spacing E₀. The control changes the detuning through ω₀ at fixed E₀ = 8a. With detuning, B_eff acquires a z-component, the precession axis tilts, and the circle misses the north pole. The transfer then stays incomplete, but the oscillation becomes faster. The graph shows the transition probability together with its upper limit. Time is given in units of ħ/a with a ﹥ 0. The field arrows represent the vector h in H = h·σ. B₁ and B_eff share one scale, while B₀ is drawn shortened.</p></details></main><script>/* One audited runtime for the public files and MENTOR's isolated preview. */
+(() => {
+"use strict";
+const data = {"lang": "en", "model": "custom", "presentation": {}, "system": {"title": "Bloch spheres and two-level system", "plot": true, "start": 0}, "curve": {"x": "a t / \u0127", "y": "P(\u2212 \u2192 +)", "parameter": "a t / \u0127", "bounds": [0, 3.14159265359], "series": [{"title": "Transition probability", "tokens": ["x", 1, "p", 2, "**", "+", "sqrt", "*", "sin", 2, "**", 1, "p", 2, "**", "+", "/"]}, {"title": "Largest reachable value", "tokens": [1, 1, "p", 2, "**", "+", "/"]}], "control": {"title": "Detuning (E\u2080 \u2212 \u0127\u03c9\u2080)/(2a)", "bounds": [-2, 2]}}};
+const en = data.lang === "en";
+const tr = (de, english) => en ? english : de;
+const by = id => document.getElementById(id);
+const number = (value, places = 2) => value.toLocaleString(data.lang, {maximumFractionDigits:places});
+const color = key => getComputedStyle(document.documentElement).getPropertyValue("--science-" + key).trim();
+const series = [0,1,2,3].map(i => color("series-" + i));
+const ink = color("ink"), grid = color("line"), muted = color("muted"), paper = color("paper");
+const $ = (tag, value) => {
+  const item = document.createElement(tag);
+  if (value !== undefined) item.textContent = value;
+  return item;
+};
+function slider(id, title, min, max, step, initial, cls) {
+  const label = $("label"), line = $("span", title), display = $("output"), input = $("input");
+  if(cls)label.className=cls;
+  // A requested physical starting value need not be a multiple of the slider increment.
+  const continuous=data.system&&id==="p"&&Math.abs((initial-min)/step-Math.round((initial-min)/step))>1e-8;
+  Object.assign(input,{id,type:"range",min,max,step:continuous?"any":step,value:initial});
+  display.htmlFor = id;
+  line.append(display);label.append(line,input);by("controls").append(label);
+  return {input,display,value:()=>input.valueAsNumber, show:s=>{display.textContent=s;}};
+}
+function options(id, title, rows) {
+  const label = $("label",title), select = $("select");
+  select.id = id;
+  for (const [key,label] of rows) {
+    const option = $("option",label);option.value = key;select.append(option);
+  }
+  label.append(select);by("controls").append(label);return select;
+}
+function panel(title, width, height, caption, wide = false) {
+  const figure = $("figure"), canvas = $("canvas"), text = $("figcaption",caption);
+  figure.className = wide ? "panel wide" : "panel";
+  Object.assign(canvas,{width:width*2,height:height*2});
+  canvas.setAttribute("role","img");canvas.setAttribute("aria-label",title);
+  const ctx = canvas.getContext("2d");ctx.scale(2,2);
+  figure.append($("h2",title),canvas);
+  if(caption)figure.append(text);
+  by("panels").append(figure);
+  return {ctx,width,height,figure};
+}
+function line(ctx,x1,y1,x2,y2,tint,width=1,dash=[]) {
+  ctx.strokeStyle=tint;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.beginPath();
+  ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([]);
+}
+function circle(ctx,x,y,r,tint,outline) {
+  ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);if(tint!==null){ctx.fillStyle=tint;ctx.fill();}
+  if (outline) {ctx.strokeStyle=outline;ctx.lineWidth=1.1;ctx.stroke();}
+}
+function label(ctx,text,x,y,tint=muted,align="left",size=14) {
+  ctx.font=size+"px system-ui";ctx.fillStyle=tint;ctx.textAlign=align;ctx.fillText(text,x,y);
+}
+function arrow(ctx,x,y,dx,dy,tint) {
+  line(ctx,x,y,x+dx,y+dy,tint,2.5);
+  const len=Math.hypot(dx,dy);
+  if (len===0) return;
+  const u=dx/len,v=dy/len;
+  for (const sign of [-1,1]) {
+    line(ctx,x+dx,y+dy,x+dx-7*u+sign*3*v,y+dy-7*v-sign*3*u,tint,2);
+  }
+}
+const chartStyle=data.presentation?.chart||{};
+function chart(view, bounds, range, values, cursor, xlabel, ylabel) {
+  const options=chartStyle,domain=options.x_range||bounds,limits=options.y_range||range;
+  const axis=options.axis_color||muted,rule=options.grid_color||grid;
+  xlabel=options.x_label?.[data.lang]||xlabel;
+  ylabel=options.y_label?.[data.lang]||ylabel;
+  const {ctx,width:w,height:h}=view, l=49,r=w-18, t=26,b=h-49;
+  ctx.clearRect(0,0,w,h);
+  const X=value=>l+(r-l)*(value-domain[0])/(domain[1]-domain[0]);
+  const Y=value=>b-(b-t)*(value-limits[0])/(limits[1]-limits[0]);
+  function ticks(interval,n,vertical){
+    const step=(interval[1]-interval[0])/(n-1);
+    for(let i=0;i<n;i++){
+      const v=interval[0]+step*i,position=vertical?Y(v):X(v);
+      if(options.grid!==false){
+        if(vertical)line(ctx,l,position,r,position,rule);
+        else line(ctx,position,t,position,b,rule);
+      }
+      if(options.axes===false)continue;
+      const str=number(v,Math.min(12,Math.max(2,1-Math.floor(Math.log10(step)))));
+      ctx.font="12px system-ui";ctx.fillStyle=axis;ctx.textAlign=vertical?"right":"center";
+      ctx.fillText(str,vertical?l-8:position,vertical?position+5:b+18,vertical?l-10:Math.min(34,(r-l)/(n-1)-3));
+    }
+  }
+  ticks(limits,options.y_ticks||3,true);ticks(domain,options.x_ticks||3,false);
+  if(options.axes!==false){line(ctx,l,t,l,b,axis);line(ctx,l,b,r,b,axis)}
+  ctx.save();ctx.beginPath();ctx.rect(l-1,t-1,r-l+2,b-t+2);ctx.clip();
+  const dashes=[[],[6,4],[2,4],[9,4,2,4]];
+  values.forEach((ys,j)=>{
+    ctx.strokeStyle=options.series?.[j]||series[j];ctx.lineWidth=j===0?2.8:1.75;ctx.setLineDash(dashes[j]);ctx.beginPath();let start=true;
+    ys.forEach((y,i)=>{
+      if(!Number.isFinite(y)){start=true;return;}
+      const position=X(bounds[0]+i*(bounds[1]-bounds[0])/(ys.length-1));
+      if(start){ctx.moveTo(position,Y(y));start=false;}else ctx.lineTo(position,Y(y));
+    });ctx.stroke();ctx.setLineDash([]);
+  });
+  line(ctx,X(cursor),t,X(cursor),b,ink,1,[3,3]);ctx.restore();
+  if(options.axes!==false){
+    label(ctx,xlabel,(l+r)/2,h-7,options.axis_color||ink,"center");
+    label(ctx,ylabel,l,15,options.axis_color||ink);
+  }
+}
+function legend(view, labels) {
+  const box=$("div");box.className="legend";
+  labels.forEach((name,index)=>{
+    const item=$("span");item.className=["","dashed","dots","dashed"][index];
+    const marker=$("i"),tint=chartStyle.series?.[index]||series[index];
+    marker.style.background=index===0?tint:"repeating-linear-gradient(90deg,"+tint+" 0 "+(index===2?2:5)+"px,transparent 0 "+(index===2?5:8)+"px)";
+    item.append(marker,name);box.append(item);
+  });
+  view.figure.append(box);
+}
+function measurements(parent, values, existing) {
+  const list=existing || $("dl");list.className="numbers";
+  if(!existing) {
+    values.forEach(([key])=>{const box=$("div");box.append($("dt",key),$("dd"));list.append(box);});
+    parent.append(list);
+  }
+  values.forEach(([,value],i)=>{list.children[i].lastChild.textContent=value;});
+  return list;
+}
+function animate(t, draw, seconds) {
+  const group=$("div");group.className="actions transport";
+  const play=$("button",tr("Abspielen","Play")), reset=$("button",tr("Neustart","Reset"));
+  play.type=reset.type="button";play.dataset.primary="";play.setAttribute("aria-pressed","false");
+  group.append(play,reset);by("controls").append(group);
+  let frame=0, previous=null, elapsed=0;
+  const rate=(Number(t.input.max)-Number(t.input.min))/seconds;
+  function tick(stamp) {
+    if(previous!==null) elapsed+=rate*Math.min(.08,(stamp-previous)/1000);
+    previous=stamp;
+    if(elapsed>Number(t.input.max)) elapsed=Number(t.input.min);
+    t.input.value=String(elapsed);draw();frame=requestAnimationFrame(tick);
+  }
+  function stop() {
+    cancelAnimationFrame(frame);frame=0;previous=null;
+    play.textContent=tr("Abspielen","Play");play.setAttribute("aria-pressed","false");
+  }
+  play.onclick=()=>{
+    if(frame){stop();return;}
+    elapsed=t.value();play.textContent=tr("Pause","Pause");play.setAttribute("aria-pressed","true");
+    frame=requestAnimationFrame(tick);
+  };
+  reset.onclick=()=>{stop();t.input.value=t.input.min;draw();};
+  t.input.addEventListener("input",()=>{elapsed=t.value();});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();});
+}
+function cellState(n, omega, t, mode) {
+  const phase=omega*Math.sqrt(n)*t;
+  const center=mode==="center"?Math.cos(phase):0;
+  const centerIm=mode==="bright"?-Math.sin(phase):0;
+  const ring=mode==="bright"?Math.cos(phase)/Math.sqrt(n):0;
+  const ringIm=mode==="center"?-Math.sin(phase)/Math.sqrt(n):0;
+  const c=center*center+centerIm*centerIm;
+  return {c, r: mode==="dark"?1/n:ring*ring+ringIm*ringIm,
+    vector:i=>mode==="dark"?[Math.cos(2*Math.PI*i/n)/Math.sqrt(n),Math.sin(2*Math.PI*i/n)/Math.sqrt(n)]:[ring,ringIm]};
+}
+function value(tokens,x,p) {
+  const vars={x,p,e:Math.E,pi:Math.PI};
+  const operators={"+":(a,b)=>a+b,"-":(a,b)=>a-b,"*":(a,b)=>a*b,"/":(a,b)=>a/b,"**":(a,b)=>a**b};
+  const stack=[];
+  for(const token of tokens){
+    if(typeof token==="number")stack.push(token);
+    else if(Object.hasOwn(vars,token))stack.push(vars[token]);
+    else if(Object.hasOwn(operators,token)){const b=stack.pop();stack.push(operators[token](stack.pop(),b));}
+    else if(token==="neg")stack.push(-stack.pop());
+    else if(token==="sinc"){const u=stack.pop();stack.push(u===0?1:Math.sin(u)/u);}
+    else stack.push(Math[token](stack.pop()));
+  }
+  return stack[0];
+}
+// Trusted scene boundary. Styles, DOM, event registration and physical kernels
+// belong to MENTOR. The generated scene can only call this surface.
+let __budget=150000, __ready=false, __panels=0, __subscriptions=0, __playing=false;
+const __controls=new Set(), __views=new Set(), __contexts=new Set(), __captions=new Map();
+const __occupationViews=new Set();
+let __systemView=null;
+if(data.system)by("panels").dataset.system=data.system.plot?"paired":"solo";
+if(data.model==="atomring"&&typeof data.presentation.plot==="boolean")
+  by("panels").dataset.ring=data.presentation.plot?"paired":"solo";
+let __occupationDrawn=false;
+function __freeze(value){
+  if(value&&typeof value==="object"){
+    Object.values(value).forEach(__freeze);
+    Object.freeze(value);
+  }
+}
+__freeze(data);
+const __assert=(allowed,reason="Ungültiger Zeichenbefehl")=>{if(!allowed)throw Error(reason);};
+function __step(n=1){__budget-=n;__assert(__budget>0,"Zu viele Operationen in einem Bild.");}
+function __array(a){__assert(Array.isArray(a)&&a.length<=2048);return a;}
+function __at(a,key){
+  if(typeof key==="number"&&Number.isInteger(key))return __array(a)[key];
+  __assert(a===data.prompts&&["center","bright","dark"].includes(key));
+  return a[key];
+}
+function __writeNumber(a,i,v){
+  __step();__array(a);
+  __assert(!Object.isFrozen(a)&&a!==series&&Number.isInteger(i)&&i>=0&&i<=a.length&&i<2048&&Number.isFinite(v));
+  a[i]=v;return v;
+}
+function __plus(a,b){
+  __assert(["string","number"].includes(typeof a)&&["string","number"].includes(typeof b));
+  const result=a+b;
+  __assert(typeof result!=="string"||result.length<1024);
+  return result;
+}
+function __method(a,k,args){
+  __step();
+  if(k==="clearRect"){__assert(__contexts.has(a));__geom(args);return a.clearRect(...args);}
+  if(k==="value"||k==="show"){
+    __assert(__controls.has(a));
+    return k==="value"?a.value():a.show(__text(args[0]));
+  }
+  if(k==="vector"){__assert(typeof a.vector==="function"&&Number.isFinite(args[0]));return a.vector(args[0]);}
+  __array(a);
+  __step(a.length);
+  if(k==="slice"){__assert(args.every(Number.isFinite));return a.slice(...args);}
+  if(k==="flat"){
+    __assert(a.reduce((n,x)=>n+(Array.isArray(x)?x.length:1),0)<=2048);
+    return a.flat();
+  }
+  if(k==="push"){
+    __assert(a.length+args.length<=2048&&a!==series&&!Object.isFrozen(a)&&args.every(x=>typeof x==="number"||typeof x==="string"||
+      (Array.isArray(x)&&x.every(Number.isFinite))));
+    return a.push(...args);
+  }
+  __assert(["map","filter","forEach"].includes(k)&&typeof args[0]==="function");
+  return a[k](args[0]);
+}
+function __text(v){
+  __assert(typeof v==="string"||Number.isFinite(v),"Text erwartet.");
+  const text=String(v);
+  __assert(text.length<=520&&!/[<>]/.test(text),"Ungültige Beschriftung.");
+  return text;
+}
+function __setup(){__assert(!__ready,"Bedienelemente nur beim Aufbau anlegen.");}
+function __register(){
+  __setup();
+  __assert(++__subscriptions<=14,"Zu viele Interaktionen.");
+}
+function __control(id,title){
+  __setup();
+  __assert(__controls.size<4&&typeof id==="string"&&/^[a-zA-Z][\w-]{0,30}$/.test(id)&&!by(id),"Ungültiges oder doppeltes Bedienelement.");
+  __text(title);
+}
+function __view(v){__assert(__views.has(v));return v;}
+function __geom(values){__assert(values.every(v=>Number.isFinite(v)&&Math.abs(v)<1e7),"Nicht endliche Koordinate.");}
+function __tint(c){
+  __assert([ink,grid,muted,paper,...series].includes(c),"Bitte MENTORs Farbtokens verwenden.");
+  return c;
+}
+function __stroke(ctx,args,tint){
+  __step(4);__assert(__contexts.has(ctx));__geom(args);__tint(tint);
+}
+function __frame(fn){
+  __assert(typeof fn==="function");
+  return (...args)=>{__budget=150000;fn(...args);};
+}
+function __verifyOccupation(bounds,tracks){
+  const n=by("atoms").valueAsNumber, mode=by("initial").value;
+  const [center,ring]=tracks;
+  __assert(center.length===ring?.length&&center.length>=2,"Zwei Besetzungskurven erforderlich.");
+  for(let i=0;i<center.length;i++){
+    const time=bounds[0]+(bounds[1]-bounds[0])*i/(center.length-1);
+    const expected=cellState(n,data.preset.omega,time,mode);
+    __assert(Math.abs(center[i]-expected.c)<1e-7&&Math.abs(ring[i]-n*expected.r)<1e-7,
+      "Die Besetzungskurven weichen vom Atomringmodell ab.");
+  }
+  __occupationDrawn=true;
+}
+function __render(draw){
+  const run=__frame(draw);
+  return ()=>{
+    __occupationDrawn=false;
+    run();
+    __assert(data.model!=="atomring"||__occupationDrawn,"Die Zeitentwicklung der Besetzung fehlt.");
+  };
+}
+const __api={
+  tr,number:(n,p=2)=>{__assert(Number.isFinite(n)&&Number.isInteger(p)&&p>=0&&p<=8);return number(n,p);},
+  heading:(key,de,english)=>data.presentation.headings?.[key]?.[data.lang]||tr(de,english),
+  slider(id,title,min,max,step,start){
+    __control(id,title);__geom([min,max,step,start]);__assert(max>min&&step>0&&start>=min&&start<=max);
+    const v=slider(id,title,min,max,step,start);__controls.add(v);return v;
+  },
+  choice(id,title,rows,start){
+    __control(id,title);__assert(__array(rows).length>0&&rows.length<=12);
+    const input=options(id,title,rows.map(r=>[__text(__array(r)[0]),__text(r[1])]));
+    if(start!==undefined)input.value=__text(start);
+    const v={input,value:()=>input.value};__controls.add(v);return v;
+  },
+  panel(title,w,h,caption,wide=false){
+    __setup();__assert(++__panels<=6&&Number.isInteger(w)&&w>=160&&w<=1100&&
+      Number.isInteger(h)&&h>=80&&h<=650&&typeof wide==="boolean","Unzulässige Diagrammgröße oder Diagrammanzahl.");
+    const v=panel(__text(title),w,h,caption?__text(caption):null,wide);
+    __views.add(v);__contexts.add(v.ctx);return v;
+  },
+  formatPanel(v,key){
+    __setup();__assert(["population-curve","phasors","wide","system"].includes(key));
+    __view(v).figure.classList.add(key);
+    if(key==="population-curve"&&data.model==="atomring")__occupationViews.add(v);
+    if(key==="system"&&data.model==="atomring"&&!by("panels").dataset.ring)by("panels").dataset.ring="paired";
+    if(key==="system"){
+      __assert(!__systemView,"Nur ein primäres Systemabbild.");__systemView=v;
+      v.ctx.canvas.dataset.system="true";
+      v.figure.dataset.system="true";
+    }
+  },
+  first(v){__setup();by("panels").prepend(__view(v).figure);},
+  showDetails(){__setup();document.querySelector(".observation").open=true;},
+  note(text){__register();by("observation").after($("p",__text(text)));},
+  observe(text){by("observation").textContent=__text(text);},
+  caption(v,text){
+    if(!__captions.has(v)){const el=$("figcaption");__view(v).figure.append(el);__captions.set(v,el);}
+    __captions.get(v).textContent=__text(text);
+  },
+  legend(v,names){__register();__assert(__array(names).length<=4);legend(__view(v),names.map(__text));},
+  readout(v,title){
+    __register();const values=$("details");values.className="measurements";
+    values.append($("summary",__text(title)));__view(v).figure.append(values);
+    values.hidden=data.presentation.detail==="minimal";
+    const host={figure:values};__views.add(host);return host;
+  },
+  readings(v,rows){
+    __assert(__array(rows).length<=8);
+    const parent=__view(v).figure;
+    v.measures=measurements(parent,rows.map(row=>[__text(__array(row)[0]),__text(row[1])]),v.measures);
+  },
+  sampled(n,fn){
+    __assert(Number.isInteger(n)&&n>=1&&n<=1024&&typeof fn==="function");__step(n);
+    return Array.from({length:n},(_,i)=>fn(i));
+  },
+  minimum:a=>Math.min(...__array(a)),maximum:a=>Math.max(...__array(a)),
+  cellState(n,omega,t,mode){
+    __assert(Number.isInteger(n)&&n>=3&&n<=16&&Number.isFinite(omega)&&Number.isFinite(t)&&["center","bright","dark"].includes(mode));
+    return cellState(n,omega,t,mode);
+  },
+  value(tokens,x,p){
+    __assert(data.curve?.series.some(s=>s.tokens===tokens));__step(tokens.length);return value(tokens,x,p);
+  },
+  line(c,x,y,u,v,tint,width=1,dash=[]){
+    __stroke(c,[x,y,u,v,width],tint);__assert(width>=.2&&width<=6&&__array(dash).length<=8&&dash.every(n=>n>0&&n<=32));
+    line(c,x,y,u,v,tint,width,dash);
+  },
+  circle(c,x,y,r,tint,outline){
+    __stroke(c,[x,y,r],tint===null?outline:tint);__assert(r>=0&&r<=1100);if(outline)__tint(outline);circle(c,x,y,r,tint,outline);
+  },
+  label(c,text,x,y,tint=muted,align="left",size=14){
+    __stroke(c,[x,y,size],tint);__assert(size>=10&&size<=28&&["left","center","right"].includes(align));
+    label(c,__text(text),x,y,tint,align,size);
+  },
+  arrow(c,x,y,dx,dy,tint){__stroke(c,[x,y,dx,dy],tint);arrow(c,x,y,dx,dy,tint);},
+  verifyPopulation(tracks){
+    __assert(data.model==="atomring"&&data.presentation.plot===false&&__systemView);
+    __assert(__array(tracks).length===2&&tracks.every(row=>__array(row).length===241));
+    __verifyOccupation([0,6],tracks);
+  },
+  chart(v,bounds,range,tracks,cursor,xlabel,ylabel){
+    __assert(__array(tracks).length>0&&tracks.length<=4);
+    for(const axis of [bounds,range]){
+      __assert(__array(axis).length===2&&axis[1]>axis[0]&&axis.every(x=>Number.isFinite(x)&&Math.abs(x)<=1.2e9));
+    }
+    for(const values of tracks){__step(__array(values).length);__assert(values.length>=2&&values.every(x=>typeof x==="number"));}
+    __assert(v!==__systemView,"Ein Diagramm ersetzt kein Systemabbild.");
+    if(data.system)__assert(data.system.plot,"Diagramm ist deaktiviert.");
+    if(__occupationViews.has(v))__verifyOccupation(bounds,tracks);
+    v.ctx.canvas.dataset.chart="true";
+    __geom([cursor]);chart(__view(v),bounds,range,tracks,cursor,__text(xlabel),__text(ylabel));
+  },
+  watch(controls,draw){
+    for(const v of __array(controls)){
+      __register();__assert(__controls.has(v));const render=__render(draw);
+      v.input.addEventListener("input",()=>render());
+    }
+  },
+  playback(t,draw,seconds){
+    __register();__assert(!__playing&&__controls.has(t)&&Number.isFinite(seconds)&&seconds>=2&&seconds<=40);
+    __playing=true;animate(t,__render(draw),seconds);
+  },
+  drag(view,handler){
+    __register();
+    const canvas=__view(view).ctx.canvas, notify=__frame(handler);
+    canvas.style.touchAction="none";canvas.style.cursor="grab";canvas.tabIndex=0;
+    let active=null;
+    canvas.addEventListener("pointerdown",e=>{
+      if(active)return;
+      active=[e.pointerId,e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);canvas.style.cursor="grabbing";
+    });
+    canvas.addEventListener("pointermove",e=>{
+      if(!active||active[0]!==e.pointerId)return;
+      const dx=e.clientX-active[1],dy=e.clientY-active[2];active=[e.pointerId,e.clientX,e.clientY];notify(dx,dy);
+    });
+    canvas.addEventListener("lostpointercapture",()=>{active=null;canvas.style.cursor="grab";});
+    canvas.addEventListener("keydown",e=>{
+      const delta={ArrowLeft:[-6,0],ArrowRight:[6,0],ArrowDown:[0,6],ArrowUp:[0,-6]}[e.key];
+      if(Array.isArray(delta)){e.preventDefault();notify(...delta);}
+    });
+  }
+};
+
+{
+const v_spec=(data).curve,[v_a,v_b]=(v_spec).bounds,v_step=((v_b - v_a) / (300));
+const v_x=__api.slider(("x"),(v_spec).x,v_a,v_b,v_step,v_a);
+const v_p=((v_spec).control?__api.slider(("p"),((v_spec).control).title,__at(((v_spec).control).bounds,(0)),__at(((v_spec).control).bounds,(1)),((__at(((v_spec).control).bounds,(1)) - __at(((v_spec).control).bounds,(0))) / (300)),((data).system).start):(null));
+const v_showPlot=((data).system).plot;
+const v_systemView=__api.panel(((data).system).title,(480),(320),(null),(!(v_showPlot)));
+__api.formatPanel(v_systemView,("system"));
+const v_plot=(v_showPlot?__api.panel(__api.tr(("Verlauf"),("Plot")),(520),(320)):(null));
+if(v_showPlot){__api.legend(v_plot,__method((v_spec).series,"map",[(function (v_s){__step();return (v_s).title;})]));}
+if((((data).presentation).detail === ("context"))){__api.showDetails();}
+function v_paint(v_ctx,v_x,v_p,v_v,v_at){__step();{const v_R=(66);
+const v_cy=(150);
+const v_h=(48);
+const v_W=Math.sqrt(__plus((1),(v_p * v_p)));
+const v_w0=((8) - ((2) * v_p));
+for(let v_k=(0);(v_k < (2));(v_k++)){__step();{const v_cx=__plus((93),((169) * v_k));
+const v_f=(((1) - v_k) * v_w0);
+const v_c=Math.cos((v_f * v_x));
+const v_s=Math.sin((v_f * v_x));
+__api.circle(v_ctx,v_cx,v_cy,v_R,paper,muted);
+for(let v_i=(0);(v_i < (36));(v_i++)){__step();{const v_b=((v_i * Math.PI) / (18));
+const v_d=__plus(v_b,(Math.PI / (18)));
+__api.line(v_ctx,__plus(v_cx,(v_R * (((0.82) * Math.sin(v_b)) - ((0.57) * Math.cos(v_b))))),__plus(v_cy,(v_R * __plus(((0.28) * Math.cos(v_b)),((0.19) * Math.sin(v_b))))),__plus(v_cx,(v_R * (((0.82) * Math.sin(v_d)) - ((0.57) * Math.cos(v_d))))),__plus(v_cy,(v_R * __plus(((0.28) * Math.cos(v_d)),((0.19) * Math.sin(v_d))))),grid,(1));}}
+const v_ax=(v_R * (((0.82) * v_s) - ((0.57) * v_c)));
+const v_ay=(v_R * __plus(((0.28) * v_c),((0.19) * v_s)));
+const v_bx=(v_R * __plus(((0.82) * v_c),((0.57) * v_s)));
+const v_by=(v_R * (((0.19) * v_c) - ((0.28) * v_s)));
+__api.line(v_ctx,(v_cx - v_ax),(v_cy - v_ay),__plus(v_cx,v_ax),__plus(v_cy,v_ay),muted,(1),[(3),(4)]);
+__api.line(v_ctx,(v_cx - v_bx),(v_cy - v_by),__plus(v_cx,v_bx),__plus(v_cy,v_by),muted,(1),[(3),(4)]);
+const v_u0=Math.max((0),(v_x - (1.6)));
+let v_ox=(0);
+let v_oy=(0);
+let v_tx=(0);
+let v_ty=(0);
+for(let v_i=(0);(v_i <= (96));(v_i++)){__step();{const v_u=__plus(v_u0,(((v_x - v_u0) * v_i) / (96)));
+const v_th=(((2) * v_W) * v_u);
+const v_sx=(((-(v_p)) * ((1) - Math.cos(v_th))) / (v_W * v_W));
+const v_sy=(Math.sin(v_th) / v_W);
+const v_sz=(((2) * v_at((0),v_u)) - (1));
+const v_cu=Math.cos((v_f * v_u));
+const v_su=Math.sin((v_f * v_u));
+const v_X=((v_cu * v_sx) - (v_su * v_sy));
+const v_Y=__plus((v_su * v_sx),(v_cu * v_sy));
+(v_tx=(v_R * (((0.82) * v_Y) - ((0.57) * v_X))));
+(v_ty=(v_R * (__plus(((0.28) * v_X),((0.19) * v_Y)) - ((0.94) * v_sz))));
+let v_q=(0.8);
+if((__plus(__plus(((0.77) * v_X),((0.54) * v_Y)),((0.34) * v_sz)) > (0))){{(v_q=(1.8));}}
+if((v_i > (0))){{__api.line(v_ctx,__plus(v_cx,v_ox),__plus(v_cy,v_oy),__plus(v_cx,v_tx),__plus(v_cy,v_ty),__at(series,(0)),v_q);}}
+(v_ox=v_tx);
+(v_oy=v_ty);}}
+if((v_k === (0))){{__api.arrow(v_ctx,v_cx,v_cy,(0),(-((95))),muted);
+__api.label(v_ctx,("B₀"),__plus(v_cx,(9)),(62),muted,("left"),(14));}}
+__api.arrow(v_ctx,v_cx,v_cy,((v_ax * v_h) / v_R),((v_ay * v_h) / v_R),__at(series,(2)));
+if((v_k === (1))){{const v_ex=((-((0.57))) * v_h);
+const v_ey=(v_h * ((0.28) - ((0.94) * v_p)));
+__api.line(v_ctx,__plus(v_cx,((v_ax * v_h) / v_R)),__plus(v_cy,((v_ay * v_h) / v_R)),__plus(v_cx,v_ex),__plus(v_cy,v_ey),__at(series,(3)),(1),[(3),(3)]);
+__api.arrow(v_ctx,v_cx,v_cy,v_ex,v_ey,__at(series,(3)));}}
+__api.arrow(v_ctx,v_cx,v_cy,v_tx,v_ty,__at(series,(0)));
+__api.circle(v_ctx,__plus(v_cx,v_tx),__plus(v_cy,v_ty),(5),__at(series,(0)),ink);
+__api.label(v_ctx,("|+⟩"),__plus(v_cx,(14)),(81),ink,("left"),(12));
+__api.label(v_ctx,("|−⟩"),__plus(v_cx,(14)),(231),ink,("left"),(12));}}
+__api.arrow(v_ctx,(164),(150),(26),(0),ink);
+__api.label(v_ctx,("V†"),(177),(140),ink,("center"),(14));
+__api.label(v_ctx,__api.tr(("Laborsystem"),("Lab frame")),(93),(32),ink,("center"),(14));
+__api.label(v_ctx,__api.tr(("Mitrotierend"),("Co-rotating")),(262),(32),ink,("center"),(14));
+__api.label(v_ctx,__api.tr(("Niveaus"),("Levels")),(412),(32),ink,("center"),(14));
+__api.label(v_ctx,__api.tr(("B₁ rotiert mit ω₀"),("B₁ rotates at ω₀")),(93),(284),__at(series,(2)),("center"),(13));
+__api.label(v_ctx,__api.tr(("B_eff steht fest"),("B_eff stays fixed")),(262),(284),__at(series,(3)),("center"),(13));
+__api.line(v_ctx,(362),(130),(430),(130),ink,(2));
+__api.line(v_ctx,(430),(130),(462),(130),muted,(1),[(3),(3)]);
+__api.line(v_ctx,(362),(240),(462),(240),ink,(2));
+__api.circle(v_ctx,(404),(130),((17) * Math.sqrt(__at(v_v,(1)))),paper,__at(series,(1)));
+__api.circle(v_ctx,(404),(130),((17) * Math.sqrt(Math.max((0),__at(v_v,(0))))),__at(series,(0)),__at(series,(0)));
+__api.circle(v_ctx,(404),(240),((17) * Math.sqrt(Math.max((0),((1) - __at(v_v,(0)))))),__at(series,(0)),__at(series,(0)));
+__api.label(v_ctx,("|+⟩"),(362),(120),ink,("left"),(14));
+__api.label(v_ctx,("|−⟩"),(362),(260),ink,("left"),(14));
+__api.arrow(v_ctx,(445),(240),(0),((-((13.75))) * v_w0),__at(series,(2)));
+__api.label(v_ctx,("ħω₀"),(445),(260),__at(series,(2)),("center"),(14));}}
+let v_previous,v_tracks,v_lo,v_hi;
+function v_draw(){__step();{const v_u=__method(v_x,"value",[]),v_parameter=(v_p?__method(v_p,"value",[]):(0));
+function v_sample(v_i,v_z){__step();{return __api.value((__at((v_spec).series,v_i)).tokens,v_z,v_parameter);}}
+const v_state=__method((v_spec).series,"map",[(function (v_s){__step();return __api.value((v_s).tokens,v_u,v_parameter);})]);
+__method(v_x,"show",[__api.number(v_u,(3))]);
+if(v_p){__method(v_p,"show",[__api.number(v_parameter,(3))]);}
+__method((v_systemView).ctx,"clearRect",[(0),(0),(480),(320)]);
+v_paint((v_systemView).ctx,v_u,v_parameter,v_state,v_sample);
+if(v_showPlot){{if((v_previous !== v_parameter)){{(v_tracks=__method((v_spec).series,"map",[(function (v_s){__step();return __api.sampled((301),(function (v_i){__step();return __api.value((v_s).tokens,__plus(v_a,(v_i * v_step)),v_parameter);}));})]));
+const v_all=__method(v_tracks,"flat",[]);
+const v_bottom=__api.minimum(v_all),v_top=__api.maximum(v_all),v_margin=(((v_top - v_bottom) || (1)) * (0.08));
+(v_lo=(v_bottom - v_margin));
+(v_hi=__plus(v_top,v_margin));
+(v_previous=v_parameter);}}
+__api.chart(v_plot,[v_a,v_b],[v_lo,v_hi],v_tracks,v_u,(v_spec).x,(v_spec).y);}}}}
+__api.watch((v_p?[v_x,v_p]:[v_x]),v_draw);
+__api.playback(v_x,v_draw,(((data).presentation).sequence_seconds || (10)));
+v_draw();
+}
+__ready=true;
+__assert(data.model!=="atomring"||__occupationDrawn,"Die Zeitentwicklung der Besetzung fehlt.");
+})();
+</script></body></html>

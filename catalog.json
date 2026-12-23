@@ -58,6 +58,34 @@
         "en": "Atomic ring"
       },
       "version": "1.0.4"
+    },
+    {
+      "category": "quantum-mechanics",
+      "description": {
+        "de": "Ein Quantensystem mit den zwei Zuständen − und + wird mit fester Frequenz angetrieben. Jeder Zustand entspricht einem Punkt auf der Bloch-Kugel. Das System startet in −, und die Kurve zeigt, wie die Wahrscheinlichkeit, es in + zu finden, mit der Zeit steigt und fällt. Die waagerechte Linie markiert den größten Wert, den sie erreichen kann. Ohne Verstimmung ist der Übergang an den Maxima sicher. Veränderst du die Verstimmung nach oben oder unten, werden die Maxima niedriger und rücken enger zusammen.",
+        "en": "A quantum system with two states, − and +, is driven at a fixed frequency. Each state corresponds to a point on the Bloch sphere. The system starts in −, and the curve shows how the probability of finding it in + rises and falls over time. The level line marks the largest value this probability can reach. With zero detuning, the peaks reach certainty. Raise or lower the detuning and the peaks become lower and closer together."
+      },
+      "id": "visual-83fe522e7e82f162c0cf7f56",
+      "preview": {
+        "alt": {
+          "de": "Spin im rotierenden Magnetfeld: Laborsystem und mitrotierendes System",
+          "en": "Spin in a rotating magnetic field: laboratory and co-rotating frame"
+        },
+        "caption": {
+          "de": "Bloch-Kugeln und Zwei-Niveau-System",
+          "en": "Bloch spheres and two-level system"
+        },
+        "src": "simulations/visual-83fe522e7e82f162c0cf7f56/preview.png"
+      },
+      "simulation": {
+        "de": "simulations/visual-83fe522e7e82f162c0cf7f56/de.html",
+        "en": "simulations/visual-83fe522e7e82f162c0cf7f56/en.html"
+      },
+      "title": {
+        "de": "Spin im rotierenden Magnetfeld: Laborsystem und mitrotierendes System",
+        "en": "Spin in a rotating magnetic field: laboratory and co-rotating frame"
+      },
+      "version": "1.0.1"
     }
   ]
 }
